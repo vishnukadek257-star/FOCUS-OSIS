@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOCUS – Student Council Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- MAP BACKGROUND -->
+<svg id="map" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#6b8b57" stroke-opacity=".13" stroke-width="1"/></pattern></defs>
+ <rect width="1200" height="800" fill="#f8f2e2"/>
+ <rect width="1200" height="800" fill="url(#grid)"/>
+ <g fill="none" stroke="#6b8b57" stroke-opacity=".3" stroke-width="2">
+  <path d="M90 180C140 90 290 80 350 160C410 240 330 330 240 330C150 330 50 270 90 180Z"/>
+  <path d="M135 195C170 135 270 130 310 185C350 240 300 290 240 290C180 290 105 250 135 195Z"/>
+  <path d="M180 210C200 180 255 180 275 205C295 230 265 255 235 255C205 255 165 235 180 210Z"/>
+  <path d="M820 520C880 440 1020 440 1090 520C1150 590 1090 720 960 730C840 740 760 600 820 520Z"/>
+  <path d="M865 535C910 480 1010 485 1050 540C1090 595 1045 685 960 690C880 695 820 600 865 535Z"/>
+  <path d="M915 560C945 525 1000 535 1010 575C1020 620 980 645 945 640C910 635 890 595 915 560Z"/>
+  <path d="M480 640C540 600 640 620 660 690C680 760 580 800 510 780C440 760 430 680 480 640Z"/>
+  <path d="M520 665C560 640 620 650 630 695C640 735 585 760 545 745C505 730 495 690 520 665Z"/>
+ </g>
+ <path d="M-20 470C120 430 200 540 340 500S520 380 640 430 820 380 960 300 1120 160 1230 120" fill="none" stroke="#a9c294" stroke-opacity=".55" stroke-width="14" stroke-linecap="round"/>
+ <path d="M130 700C260 640 330 600 400 560S560 520 700 470 880 400 1010 230" fill="none" stroke="#a8873f" stroke-opacity=".6" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+ <g stroke="#a8873f" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"><path d="M994 214l32 32M1026 214l-32 32"/></g>
+ <g fill="#6b8b57" fill-opacity=".38">
+  <circle cx="420" cy="150" r="11"/><circle cx="445" cy="168" r="9"/><circle cx="398" cy="172" r="8"/>
+  <circle cx="720" cy="120" r="10"/><circle cx="745" cy="138" r="8"/>
+  <circle cx="260" cy="560" r="10"/><circle cx="284" cy="578" r="8"/><circle cx="238" cy="582" r="8"/>
+  <circle cx="1100" cy="380" r="10"/><circle cx="1124" cy="398" r="8"/>
+ </g>
+ <g transform="translate(1060 110)" fill="none" stroke="#3f5a35" stroke-opacity=".45" stroke-width="2">
+  <circle r="46"/><circle r="36" stroke-dasharray="3 5"/>
+  <path d="M0-58L10 0 0 58-10 0Z" fill="#6b8b57" fill-opacity=".35"/><path d="M-58 0L0-10 58 0 0 10Z" fill="#d9bd82" fill-opacity=".5"/>
+  <text y="-66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="20" font-weight="800" fill="#3f5a35" stroke="none" fill-opacity=".6">N</text>
+ </g>
+</svg>
+
+<div class="adminbar"><b>Admin Mode</b>
+<button class="btn s" data-act="data">View opinions &amp; registrations</button>
+<button class="btn s o" data-act="logout">Log out</button></div>
+
+<div class="demo" id="demo" hidden>Demo mode: changes are saved on this device only. Add your Firebase settings in index.html so every student sees the same data.</div>
+<div class="wrap">
+<!-- HOME -->
+<section class="view on" id="home">
+ <div class="hero">
+  <p class="org">Student Council · OSIS</p>
+  <h1 class="logo">FOCUS</h1>
+  <div class="rule"></div>
+  <ul class="acro" aria-label="Forum for Opinions, Competitions, Upcoming Events and Student Success">
+   <li><b>F</b><span>Forum for</span></li>
+   <li><b>O</b><span>Opinions</span></li>
+   <li><b>C</b><span>Competitions</span></li>
+   <li><b>U</b><span>Upcoming Events &amp;</span></li>
+   <li><b>S</b><span>Student Success</span></li>
+  </ul>
+  <p class="tag">The official Student Council platform for opinions, competitions, events, and achievements.</p>
+ </div>
+ <div class="tiles">
+  <button class="tile" data-go="aspirasi"><span class="no">01</span><h2>Forum for Opinions</h2><p>Share suggestions, concerns, and ideas with the Student Council.</p><span class="go">Enter →</span></button>
+  <button class="tile" data-go="lomba"><span class="no">02</span><h2>Competitions</h2><p>Browse academic and non-academic competitions and register.</p><span class="go">Enter →</span></button>
+  <button class="tile" data-go="event"><span class="no">03</span><h2>Upcoming Events</h2><p>View the Student Council calendar and recaps of past events.</p><span class="go">Enter →</span></button>
+  <button class="tile" data-go="prestasi"><span class="no">04</span><h2>Student Success</h2><p>A gallery honouring the achievements of our students.</p><span class="go">Enter →</span></button>
+ </div>
+</section>
+
+<!-- FORUM FOR OPINIONS -->
+<section class="view" id="aspirasi">
+ <button class="back" data-go="home">← Back to home</button>
+ <div class="pagehead"><h2 class="title">Forum for Opinions</h2><p class="sub">Share your suggestions, concerns, and ideas with the Student Council.</p><p class="voice">Your voice matters.</p></div>
+ <div class="card">
+  <p>Submissions may be made anonymously. Leave the name field blank if you prefer not to be identified.</p>
+  <label>Topic</label>
+  <div class="chips" id="kat"></div>
+  <label for="an">Name (optional)</label><input id="an" maxlength="60">
+  <label for="ap">Your opinion</label><textarea id="ap" maxlength="1500" placeholder="Write your message here…"></textarea>
+  <button class="btn" data-act="sendAsp">Submit opinion</button>
+  <div id="aspOk"></div>
+ </div>
+</section>
+
+<!-- COMPETITIONS -->
+<section class="view" id="lomba">
+ <button class="back" data-go="home">← Back to home</button>
+ <div class="pagehead"><h2 class="title">Competitions</h2><p class="sub">Select a category, then choose a competition to view details and register.</p></div>
+ <div class="tabs"><button class="tab on" data-kat="akademik">Academic</button><button class="tab" data-kat="non">Non-Academic</button></div>
+ <p style="margin-top:14px"><button class="btn s addbtn" data-act="add" data-t="lomba">+ Add competition</button></p>
+ <div class="posters" id="lList"></div>
+</section>
+
+<!-- UPCOMING EVENTS -->
+<section class="view" id="event">
+ <button class="back" data-go="home">← Back to home</button>
+ <div class="pagehead"><h2 class="title">Upcoming Events</h2><p class="sub">The Student Council calendar.</p></div>
+ <p><button class="btn s addbtn" data-act="add" data-t="event">+ Add event</button></p>
+ <div class="evlist" id="eList"></div>
+ <div class="pagehead" style="margin-top:44px"><h2 class="title">Event Recaps</h2><p class="sub">A record of past events. Select an issue to read.</p></div>
+ <div class="mags" id="rList"></div>
+</section>
+
+<!-- STUDENT SUCCESS -->
+<section class="view" id="prestasi">
+ <button class="back" data-go="home">← Back to home</button>
+ <div class="pagehead"><h2 class="title">Student Success</h2><p class="sub">A gallery honouring the achievements of our students and school.</p></div>
+ <p style="margin-bottom:16px"><button class="btn s addbtn" data-act="add" data-t="prestasi">+ Add achievement</button></p>
+ <div class="museum"><div class="mgrid" id="pList"></div></div>
+</section>
+</div>
+
+<footer><span>FOCUS · Student Council (OSIS) · <button data-act="login">Admin</button></span></footer>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
